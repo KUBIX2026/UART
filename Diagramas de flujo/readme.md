@@ -46,6 +46,7 @@ flowchart LR
     style SA fill:#eff6ff,stroke:#6366ff
 ```
 
+```mermaid
 flowchart LR
     subgraph EN["ENTRADAS"]
         direction TB
