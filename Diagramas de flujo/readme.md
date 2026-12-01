@@ -13,4 +13,36 @@ https://app.diagrams.net/#G1gHrmP_RaB_9LmWl1FmsUWOWBrPjck9kX#%7B%22pageId%22%3A%
 
 ## 3. Diagrama de caja negra 
 
+flowchart LR
+    subgraph EN["ENTRADAS"]
+        direction TB
+        CLK["CLK"]
+        RST["RST"]
+        START["Start"]
+        DATA["Data_in"]
+    end
+
+    UART["UART TX"]
+
+    subgraph SA["SALIDAS"]
+        direction TB
+        TX["Tx"]
+        BUSY["busy"]
+        DONE["done"]
+    end
+
+    CLK --> UART
+    RST --> UART
+    START --> UART
+    DATA --> UART
+
+    UART --> TX
+    UART --> BUSY
+    UART --> DONE
+
+    style EN fill:#f0fff4,stroke:#86efac,stroke-width:2px
+    style SA fill:#eff6ff,stroke:#818cf8,stroke-width:2px
+    style UART fill:#ffffff,stroke:#ef4444,stroke-width:2px
+
+
 <img width="800" height="300" alt="Diagramas uart drawio" src="https://github.com/user-attachments/assets/6b09d11b-e4ad-434a-8af0-473fdccda05b" />
