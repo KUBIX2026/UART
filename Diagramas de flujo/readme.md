@@ -46,5 +46,34 @@ flowchart LR
     style SA fill:#eff6ff,stroke:#6366ff
 ```
 
+flowchart LR
+    subgraph EN["ENTRADAS"]
+        direction TB
+        A["CLK"]
+        B["RST"]
+        C["Rx"]
+    end
+
+    UART["UART RX"]
+
+    subgraph SA["SALIDAS"]
+        direction TB
+        D["Data_out"]
+        E["busy"]
+        F["done"]
+    end
+
+    A --> UART
+    B --> UART
+    C --> UART
+
+    UART --> D
+    UART --> E
+    UART --> F
+
+    style UART fill:#ffffff,stroke:#ff4444,stroke-width:2px
+    style EN fill:#f0fff4,stroke:#86efac,stroke-width:2px
+    style SA fill:#eff6ff,stroke:#6366ff,stroke-width:2px
+
 
 <img width="800" height="300" alt="Diagramas uart drawio" src="https://github.com/user-attachments/assets/6b09d11b-e4ad-434a-8af0-473fdccda05b" />
