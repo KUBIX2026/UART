@@ -1,4 +1,4 @@
-## 3. Diagramas de caja negra
+## 1. Diagramas de caja negra
 
 ```mermaid
 flowchart LR
