@@ -11,38 +11,40 @@ https://app.diagrams.net/#G19qfT_Q6RILMO-Q5b0wqX86SVoXaOM9mz#%7B%22pageId%22%3A%
 
 https://app.diagrams.net/#G1gHrmP_RaB_9LmWl1FmsUWOWBrPjck9kX#%7B%22pageId%22%3A%22sy22FyMqmS826iZkHVbJ%22%7D
 
-## 3. Diagrama de caja negra 
+## 3. Diagrama de caja negra
 
+```mermaid
 flowchart LR
     subgraph EN["ENTRADAS"]
         direction TB
-        CLK["CLK"]
-        RST["RST"]
-        START["Start"]
-        DATA["Data_in"]
+        A["CLK"]
+        B["RST"]
+        C["Start"]
+        D["Data_in"]
     end
 
     UART["UART TX"]
 
     subgraph SA["SALIDAS"]
         direction TB
-        TX["Tx"]
-        BUSY["busy"]
-        DONE["done"]
+        E["Tx"]
+        F["busy"]
+        G["done"]
     end
 
-    CLK --> UART
-    RST --> UART
-    START --> UART
-    DATA --> UART
+    A --> UART
+    B --> UART
+    C --> UART
+    D --> UART
 
-    UART --> TX
-    UART --> BUSY
-    UART --> DONE
+    UART --> E
+    UART --> F
+    UART --> G
 
-    style EN fill:#f0fff4,stroke:#86efac,stroke-width:2px
-    style SA fill:#eff6ff,stroke:#818cf8,stroke-width:2px
-    style UART fill:#ffffff,stroke:#ef4444,stroke-width:2px
+    style UART fill:#ffffff,stroke:#ff4444,stroke-width:2px
+    style EN fill:#f0fff4,stroke:#86efac
+    style SA fill:#eff6ff,stroke:#6366ff
+```
 
 
 <img width="800" height="300" alt="Diagramas uart drawio" src="https://github.com/user-attachments/assets/6b09d11b-e4ad-434a-8af0-473fdccda05b" />
