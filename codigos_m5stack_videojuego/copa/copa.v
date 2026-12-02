@@ -1,0 +1,74 @@
+module uart_tx (
+    input clk, input start, input [7:0] data,
+    output reg tx = 1, output busy
+);
+    localparam DIV = 234;          // 27 MHz / 115200
+    reg [8:0] cnt = 0;
+    reg [3:0] bitn = 0;
+    reg [9:0] sh = 0;
+    reg active = 0;
+    assign busy = active;
+
+    always @(posedge clk) begin
+        if (!active) begin
+            if (start) begin
+                sh <= {1'b1, data, 1'b0};
+                active <= 1; cnt <= 0; bitn <= 0; tx <= 0;
+            end
+        end else if (cnt == DIV-1) begin
+            cnt <= 0;
+            if (bitn == 9) begin active <= 0; tx <= 1; end
+            else begin bitn <= bitn + 1; tx <= sh[bitn+1]; end
+        end else cnt <= cnt + 1;
+    end
+endmodule
+
+module top (
+    input clk,
+    output uart_tx_pin
+);
+    reg [9:0] rom [0:511];
+    initial $readmemh("frames.hex", rom);
+
+    localparam S_WAIT = 0, S_FETCH = 1, S_LATCH = 2, S_BUSY = 3, S_GAP = 4;
+    reg [2:0]  st = S_WAIT;
+    reg [8:0]  addr = 0;
+    reg [9:0]  word = 0;
+    reg [23:0] cnt = 0;
+    reg        start = 0;
+    reg [7:0]  data_reg = 0;
+    wire       busy;
+
+    uart_tx u (.clk(clk), .start(start), .data(data_reg),
+               .tx(uart_tx_pin), .busy(busy));
+
+    always @(posedge clk) begin
+        start <= 0;
+        word  <= rom[addr];
+        case (st)
+            S_WAIT: begin                    // pausa (~0.6 s)
+                cnt <= cnt + 1;
+                if (cnt == 24'hFFFFFF) begin cnt <= 0; st <= S_FETCH; end
+            end
+            S_FETCH: st <= S_LATCH;
+            S_LATCH: begin
+                data_reg <= word[7:0];
+                start <= 1;
+                st <= S_BUSY;
+            end
+            S_BUSY: if (!busy && !start) begin
+                if (word[9]) begin           // fin: repetir solo el dibujo
+                    addr <= 9'd29; cnt <= 0; st <= S_WAIT;
+                end else if (word[8]) begin  // fin de una trama: pausa
+                    addr <= addr + 1; cnt <= 0; st <= S_GAP;
+                end else begin
+                    addr <= addr + 1; st <= S_FETCH;
+                end
+            end
+            S_GAP: begin                     // ~10 ms entre tramas
+                cnt <= cnt + 1;
+                if (cnt == 24'd270000) begin cnt <= 0; st <= S_FETCH; end
+            end
+        endcase
+    end
+endmodule
