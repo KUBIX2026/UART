@@ -121,7 +121,7 @@ flowchart TD
 ## 3. Diagramas de bloques
 
 
-## 6. Diagrama de bloques – Arquitectura interna UART TX
+## 6. Diagrama de bloques 
 
 ```mermaid
 flowchart LR
