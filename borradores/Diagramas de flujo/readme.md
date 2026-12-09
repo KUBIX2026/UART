@@ -119,6 +119,10 @@ flowchart TD
 ```
 
 ## 3. Diagramas de bloques
+
+
+## 6. Diagrama de bloques – Arquitectura interna UART TX
+
 ```mermaid
 flowchart LR
     INIT["INIT_T"] --> CTRL["CTRL<br/>(máquina de estados)"]
@@ -142,7 +146,7 @@ flowchart LR
 
     DATA["DATA_IN[7:0]"] --> REG
 
-    CTRL -->|SEL_TX[1:0]| MUX["mux_out<br/>SEL_TX = 0 → 1<br/>SEL_TX = 1 → 0<br/>SEL_TX = 2 → data_reg[bit_idx]"]
+    CTRL -->|SEL_TX| MUX["mux_out<br/>SEL_TX = 0: 1<br/>SEL_TX = 1: 0<br/>SEL_TX = 2: data_reg[bit_idx]"]
 
     BIT --> MUX
     REG --> MUX
