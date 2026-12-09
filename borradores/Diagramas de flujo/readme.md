@@ -120,9 +120,6 @@ flowchart TD
 
 ## 3. Diagramas de bloques
 
-
-## 6. Diagrama de bloques 
-
 ```mermaid
 flowchart LR
     INIT["INIT_T"] --> CTRL["CTRL<br/>(máquina de estados)"]
