@@ -117,7 +117,52 @@ flowchart TD
     style K fill:#eeeaff,stroke:#a78bfa
     style N fill:#eeeaff,stroke:#a78bfa
 ```
+## 3. Diagramas de bloques
 
+## 6. Diagrama de bloques – Arquitectura interna UART TX
+
+```mermaid
+flowchart LR
+    INIT["INIT_T"] --> CTRL["CTRL<br/>(máquina de estados)"]
+
+    CTRL --> DONE["DONE_T"]
+
+    CTRL -->|RST_C, INC_C| COUNT["count_clk<br/>(contador de baudios)"]
+
+    COUNT --> COMP_C["comp<br/>count_clk == CPB"]
+
+    COMP_C -->|Z| CTRL
+    COMP_C -->|Z| BIT["bit_idx[2:0]<br/>(contador de bits)"]
+
+    CTRL -->|RST_B, INC_B| BIT
+
+    BIT --> COMP_B["comp<br/>bit_idx == 7"]
+
+    COMP_B -->|B| CTRL
+
+    CTRL -->|LOAD| REG["data_reg[7:0]"]
+
+    DATA["DATA_IN[7:0]"] --> REG
+
+    CTRL -->|SEL_TX[1:0]| MUX["mux_out<br/>SEL_TX = 0 → 1<br/>SEL_TX = 1 → 0<br/>SEL_TX = 2 → data_reg[bit_idx]"]
+
+    BIT --> MUX
+    REG --> MUX
+
+    MUX --> TX["TX"]
+
+    style CTRL fill:#eeeaff,stroke:#a78bfa,stroke-width:2px
+    style COUNT fill:#eeeaff,stroke:#a78bfa
+    style COMP_C fill:#eeeaff,stroke:#a78bfa
+    style BIT fill:#eeeaff,stroke:#a78bfa
+    style COMP_B fill:#eeeaff,stroke:#a78bfa
+    style REG fill:#eeeaff,stroke:#a78bfa
+    style MUX fill:#eeeaff,stroke:#a78bfa
+    style INIT fill:#eeeaff,stroke:#a78bfa
+    style DONE fill:#eeeaff,stroke:#a78bfa
+    style DATA fill:#eeeaff,stroke:#a78bfa
+    style TX fill:#eeeaff,stroke:#a78bfa
+```
 
 
 
