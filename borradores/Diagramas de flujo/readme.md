@@ -64,7 +64,7 @@ flowchart LR
     style SA fill:#eff6ff,stroke:#6366ff,stroke-width:2px
 ```
 
-## 2. Diagrama de flujo alto nivel
+## 2. Diagrama de flujo 
 
 
 ```mermaid
