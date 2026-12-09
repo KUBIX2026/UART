@@ -162,3 +162,96 @@ flowchart LR
     style DATA fill:#eeeaff,stroke:#a78bfa
     style TX fill:#eeeaff,stroke:#a78bfa
 ```
+## 4. Receptor (UART RX)
+
+El receptor espera el bit de inicio, se ubica en la mitad de cada bit y lee el valor de `RX` en ese punto, porque es donde la señal es más estable.
+
+- `CPB` = ciclos de reloj por bit = 27 MHz / 115200 ≈ 234
+- `CPB/2` = media duración de un bit ≈ 117
+- Los bits llegan del menos significativo (bit 0) al más significativo (bit 7).
+
+### 4.1 Diagrama de flujo
+
+```mermaid
+flowchart TD
+    A(["RECEIVE BYTE"]) --> B["BUSY = 0<br/>DONE_R = 0<br/>count = 0, bit = 0"]
+
+    B --> C{"RX == 0?<br/>(bit de inicio)"}
+    C -->|NO| B
+    C -->|SI| D["BUSY = 1<br/>count++"]
+
+    D --> E{"count == CPB/2?"}
+    E -->|NO| D
+    E -->|SI| F{"RX == 0?"}
+
+    F -->|"NO (ruido)"| B
+    F -->|SI| G["count = 0"]
+
+    G --> H["count++"]
+    H --> I{"count == CPB?"}
+    I -->|NO| H
+    I -->|SI| J["data_reg = {RX, data_reg[7:1]}<br/>(guarda el bit)<br/>count = 0"]
+
+    J --> K{"bit == 7?"}
+    K -->|NO| L["bit++"]
+    L --> H
+
+    K -->|SI| M["count++"]
+    M --> N{"count == CPB?"}
+    N -->|NO| M
+    N -->|SI| O{"RX == 1?<br/>(bit de parada)"}
+
+    O -->|"NO (error de trama)"| B
+    O -->|SI| P["DATA_OUT = data_reg<br/>DONE_R = 1"]
+
+    P --> B
+
+    classDef paso fill:#eeeaff,stroke:#a78bfa
+    classDef inicio fill:#eeeaff,stroke:#8b7bd1,stroke-width:1.5px
+    class A inicio
+    class B,C,D,E,F,G,H,I,J,K,L,M,N,O,P paso
+```
+
+### 4.2 Diagrama de bloques
+
+```mermaid
+flowchart LR
+    RXIN["RX"] --> SYNC["sincronizador<br/>(2 flip-flops)"]
+    SYNC -->|rx_s| CTRL["CTRL<br/>(máquina de estados)"]
+    SYNC -->|rx_s| REG["data_reg[7:0]<br/>(registro de desplazamiento)"]
+
+    CTRL --> BUSY["BUSY"]
+    CTRL --> DONE["DONE_R"]
+
+    CTRL -->|RST_C, INC_C| COUNT["count_clk<br/>(contador de baudios)"]
+
+    COUNT --> COMP_H["comp<br/>count_clk == CPB/2"]
+    COUNT --> COMP_C["comp<br/>count_clk == CPB"]
+
+    COMP_H -->|H| CTRL
+    COMP_C -->|Z| CTRL
+
+    CTRL -->|RST_B, INC_B| BIT["bit_idx[2:0]<br/>(contador de bits)"]
+    BIT --> COMP_B["comp<br/>bit_idx == 7"]
+    COMP_B -->|B| CTRL
+
+    CTRL -->|SHIFT| REG
+    REG --> OUT["DATA_OUT[7:0]<br/>(registro de salida)"]
+    CTRL -->|LOAD| OUT
+
+    classDef bloque fill:#eeeaff,stroke:#a78bfa
+    classDef control fill:#eeeaff,stroke:#a78bfa,stroke-width:2px
+    class CTRL control
+    class RXIN,SYNC,REG,BUSY,DONE,COUNT,COMP_H,COMP_C,BIT,COMP_B,OUT bloque
+```
+
+Señales de control que genera `CTRL`:
+
+| Señal | Qué hace |
+|---|---|
+| `RST_C`, `INC_C` | Reinician o incrementan el contador de baudios |
+| `RST_B`, `INC_B` | Reinician o incrementan el contador de bits |
+| `SHIFT` | Guarda el bit leído en `data_reg` (desplaza a la derecha) |
+| `LOAD` | Copia `data_reg` a `DATA_OUT` cuando el byte llegó bien |
+
+El sincronizador evita errores porque `RX` llega de afuera y no va al ritmo del reloj de la FPGA.
