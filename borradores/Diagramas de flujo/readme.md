@@ -117,8 +117,8 @@ flowchart TD
     style K fill:#eeeaff,stroke:#a78bfa
     style N fill:#eeeaff,stroke:#a78bfa
 ```
-## 3. Diagramas de bloques
 
+## 3. Diagramas de bloques
 ```mermaid
 flowchart LR
     INIT["INIT_T"] --> CTRL["CTRL<br/>(máquina de estados)"]
@@ -161,6 +161,3 @@ flowchart LR
     style DATA fill:#eeeaff,stroke:#a78bfa
     style TX fill:#eeeaff,stroke:#a78bfa
 ```
-
-
-
