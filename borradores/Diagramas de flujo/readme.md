@@ -66,6 +66,59 @@ flowchart LR
 
 ## 2. Diagrama de flujo alto nivel
 
+
+```mermaid
+flowchart TD
+    A(["SEND BYTE"]) --> B["TX = 1<br/>DONE_T = 0<br/>count = 0, bit = 0"]
+
+    B --> C{"INIT_T == 1?"}
+
+    C -->|NO| B
+    C -->|SI| D["data_reg = DATA_IN"]
+
+    D --> E["TX = 0 (bit de inicio)<br/>count++"]
+
+    E --> F{"count == CPB?"}
+    F -->|NO| E
+    F -->|SI| G["count = 0"]
+
+    G --> H["TX = data_reg[bit]<br/>count++"]
+
+    H --> I{"count == CPB?"}
+    I -->|NO| H
+    I -->|SI| J["count = 0"]
+
+    J --> K{"bit == 7?"}
+
+    K -->|NO| L["bit++"]
+    L --> H
+
+    K -->|SI| M["TX = 1 (bit de parada)<br/>count++"]
+
+    M --> N{"count == CPB?"}
+    N -->|NO| M
+    N -->|SI| O["DONE_T = 1"]
+
+    O --> B
+
+    style A fill:#eeeaff,stroke:#8b7bd1,stroke-width:1.5px
+    style B fill:#eeeaff,stroke:#a78bfa
+    style D fill:#eeeaff,stroke:#a78bfa
+    style E fill:#eeeaff,stroke:#a78bfa
+    style G fill:#eeeaff,stroke:#a78bfa
+    style H fill:#eeeaff,stroke:#a78bfa
+    style J fill:#eeeaff,stroke:#a78bfa
+    style L fill:#eeeaff,stroke:#a78bfa
+    style M fill:#eeeaff,stroke:#a78bfa
+    style O fill:#eeeaff,stroke:#a78bfa
+    style C fill:#eeeaff,stroke:#a78bfa
+    style F fill:#eeeaff,stroke:#a78bfa
+    style I fill:#eeeaff,stroke:#a78bfa
+    style K fill:#eeeaff,stroke:#a78bfa
+    style N fill:#eeeaff,stroke:#a78bfa
+```
+
+
 <img width="457" height="822" alt="Diiagrama de alto nivel drawio" src="https://github.com/user-attachments/assets/88e2e5b1-a76b-4185-8cb2-a6c52729ddab" />
 
 https://app.diagrams.net/#G19qfT_Q6RILMO-Q5b0wqX86SVoXaOM9mz#%7B%22pageId%22%3A%22kFR_IakVobOjuWFXO5UI%22%7D
