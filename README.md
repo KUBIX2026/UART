@@ -34,3 +34,8 @@ El presente repositorio contiene el diseño de la comunicaciòn **UART** entre l
 El protocolo UART (*Universal Asynchronous Receiver/Transmitter*) es un protocolo serial **asincrono** es decir: no comparte reloj entre emisor y receptor, asì que ambos deben acordar la misma velocidad (baudios). Cada byte viaje en una trama.
 
 ## 2. Pantallas M5STACK chain rgb 
+Matriz de 8x8 leds rgb con un microcontrolador interno (STM32G031) que recibe comandos mediante el protocolo de comunicaciòn UART. Son pantallas en las cuales se pueden conectar en cadena segùn la necesidad, ya que cada una se identifica por un nùmero index.
+
+
+## 3. Diseño del sistema 
+
