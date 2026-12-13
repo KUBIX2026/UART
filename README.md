@@ -3,3 +3,14 @@
 Proyecto *videojuego kubix* - Electronica Digital 1. *Equipo UART_M5STACK*
 
 El presente repositorio contiene el diseño de la comunicaciòn **UART** entre las interacciones para la construcciòn del videojuego, en este caso entre la placa de desarrollo y FPGA y la pantalla auxiliar *M5STACK chain rgb* (matriz led 8x8). En este caso se arman las tramas de comandos de las pantallas y se envìan por un pin de transmisiòn (tx) para poder mostrar caracteres que se reflejan a raìza de las interacciones del usuario con el videojuego, varias de estos caracteres presentados son animaciones que pueden variar o no segùn el videojuego (gol, explosiòn,copa etc.).
+
+| Parámetro | Valor |
+|---|---|
+| FPGA | Gowin GW2A-LV18PG256 (GW2A-18) |
+| Reloj | 27 MHz |
+| Velocidad UART | 115200 baudios, 8 bits, sin paridad, 1 bit de parada (8N1) |
+| Ciclos por bit (`CPB`) | 27 000 000 / 115 200 ≈ 234 |
+| Pantalla | M5Stack Chain RGB, 8 × 8 LEDs WS2812E, colores RGB565 |
+| Lenguaje | Verilog (hardware) y Python (generación de tramas) |
+
+---
