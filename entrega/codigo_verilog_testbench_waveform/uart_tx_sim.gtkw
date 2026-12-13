@@ -1,0 +1,30 @@
+[dumpfile] "uart_tx_TB.vcd"
+[timestart] 0
+[size] 1400 700
+[signals_width] 260
+[sst_expanded] 1
+@28
+uart_tx_TB.CLK
+uart_tx_TB.RST
+uart_tx_TB.INIT_T
+@22
+uart_tx_TB.DATA_IN[7:0]
+@24
+uart_tx_TB.dut.ctrl.state[2:0]
+uart_tx_TB.dut.count_clk[7:0]
+@28
+uart_tx_TB.dut.Z
+@24
+uart_tx_TB.dut.bit_idx[2:0]
+@28
+uart_tx_TB.dut.B
+@24
+uart_tx_TB.dut.SEL_TX[1:0]
+@28
+uart_tx_TB.TX
+uart_tx_TB.BUSY
+uart_tx_TB.DONE_T
+@22
+uart_tx_TB.rx_byte[7:0]
+[pattern_trace] 1
+[pattern_trace] 0

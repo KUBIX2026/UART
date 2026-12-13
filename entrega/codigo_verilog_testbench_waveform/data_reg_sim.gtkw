@@ -1,0 +1,14 @@
+[dumpfile] "data_reg_TB.vcd"
+[timestart] 0
+[size] 1400 700
+[signals_width] 260
+[sst_expanded] 1
+@28
+data_reg_TB.CLK
+data_reg_TB.RST
+data_reg_TB.LOAD
+@22
+data_reg_TB.DATA_IN[7:0]
+data_reg_TB.data_reg[7:0]
+[pattern_trace] 1
+[pattern_trace] 0

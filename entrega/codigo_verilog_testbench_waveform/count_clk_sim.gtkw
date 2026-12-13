@@ -1,0 +1,13 @@
+[dumpfile] "count_clk_TB.vcd"
+[timestart] 0
+[size] 1400 700
+[signals_width] 260
+[sst_expanded] 1
+@28
+count_clk_TB.CLK
+count_clk_TB.RST_C
+count_clk_TB.INC_C
+@24
+count_clk_TB.count_clk[7:0]
+[pattern_trace] 1
+[pattern_trace] 0

@@ -1,0 +1,13 @@
+[dumpfile] "count_bit_TB.vcd"
+[timestart] 0
+[size] 1400 700
+[signals_width] 260
+[sst_expanded] 1
+@28
+count_bit_TB.CLK
+count_bit_TB.RST_B
+count_bit_TB.INC_B
+@24
+count_bit_TB.bit_idx[2:0]
+[pattern_trace] 1
+[pattern_trace] 0

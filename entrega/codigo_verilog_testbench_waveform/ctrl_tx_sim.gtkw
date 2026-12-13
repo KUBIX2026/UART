@@ -1,0 +1,24 @@
+[dumpfile] "ctrl_tx_TB.vcd"
+[timestart] 0
+[size] 1400 700
+[signals_width] 260
+[sst_expanded] 1
+@28
+ctrl_tx_TB.CLK
+ctrl_tx_TB.RST
+ctrl_tx_TB.INIT_T
+ctrl_tx_TB.Z
+ctrl_tx_TB.B
+@24
+ctrl_tx_TB.dut.state[2:0]
+ctrl_tx_TB.SEL_TX[1:0]
+@28
+ctrl_tx_TB.LOAD
+ctrl_tx_TB.RST_C
+ctrl_tx_TB.INC_C
+ctrl_tx_TB.RST_B
+ctrl_tx_TB.INC_B
+ctrl_tx_TB.BUSY
+ctrl_tx_TB.DONE_T
+[pattern_trace] 1
+[pattern_trace] 0

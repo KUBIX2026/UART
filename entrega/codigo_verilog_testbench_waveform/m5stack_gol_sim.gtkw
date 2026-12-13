@@ -1,0 +1,28 @@
+[dumpfile] "m5stack_gol_TB.vcd"
+[timestart] 0
+[size] 1400 700
+[signals_width] 260
+[sst_expanded] 1
+@28
+m5stack_gol_TB.CLK
+m5stack_gol_TB.RST
+m5stack_gol_TB.KEY_N
+@24
+m5stack_gol_TB.dut.state[2:0]
+m5stack_gol_TB.dut.addr[8:0]
+@22
+m5stack_gol_TB.dut.word[10:0]
+@24
+m5stack_gol_TB.dut.cnt[23:0]
+@28
+m5stack_gol_TB.dut.INIT_T
+@22
+m5stack_gol_TB.dut.DATA_IN[7:0]
+@28
+m5stack_gol_TB.dut.BUSY
+m5stack_gol_TB.dut.DONE_T
+m5stack_gol_TB.TX
+@22
+m5stack_gol_TB.rx_byte[7:0]
+[pattern_trace] 1
+[pattern_trace] 0

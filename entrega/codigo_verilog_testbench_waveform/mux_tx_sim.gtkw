@@ -1,0 +1,15 @@
+[dumpfile] "mux_tx_TB.vcd"
+[timestart] 0
+[size] 1400 700
+[signals_width] 260
+[sst_expanded] 1
+@24
+mux_tx_TB.SEL_TX[1:0]
+@28
+mux_tx_TB.data_reg[7:0]
+@24
+mux_tx_TB.bit_idx[2:0]
+@28
+mux_tx_TB.TX
+[pattern_trace] 1
+[pattern_trace] 0

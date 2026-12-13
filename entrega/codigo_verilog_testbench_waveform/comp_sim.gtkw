@@ -1,0 +1,11 @@
+[dumpfile] "comp_TB.vcd"
+[timestart] 0
+[size] 1400 700
+[signals_width] 260
+[sst_expanded] 1
+@24
+comp_TB.IN[7:0]
+@28
+comp_TB.EQ
+[pattern_trace] 1
+[pattern_trace] 0

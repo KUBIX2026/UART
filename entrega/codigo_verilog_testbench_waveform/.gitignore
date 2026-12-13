@@ -1,0 +1,5 @@
+*.vvp
+*.vcd
+*.json
+*_syn.v
+synth.log
