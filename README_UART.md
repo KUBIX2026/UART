@@ -1,8 +1,8 @@
-# UART: caracteres y puntajes en la pantalla M5Stack
+# UART: caracteres e interacciones en la pantalla M5Stack
 
-Proyecto *Videojuego* — Electrónica Digital 1. **Equipo UART.**
+Proyecto *Videojuego Kubix* — Electrónica Digital 1. **Equipo UART_M5STACK.**
 
-Este repositorio contiene el diseño de la comunicación **UART** entre una FPGA y la pantalla **M5Stack Chain RGB** (matriz de 8×8 LEDs RGB). La FPGA arma las tramas de comandos de la pantalla y las envía por un pin de transmisión serial para mostrar caracteres, puntajes y animaciones del videojuego (gol, explosión, copa, etc.).
+Este repositorio contiene el diseño de la comunicación **UART** para las interacciones del videojuego, en este caso entre la placa de desarrollo con FPGA y la pantalla auxiliar **M5Stack Chain RGB** (matriz LED de 8×8). La FPGA arma las tramas de comandos de la pantalla y las envía por un pin de transmisión (`tx`) para mostrar caracteres que reflejan las interacciones del usuario con el videojuego. Varios de estos caracteres son animaciones que pueden variar según el juego (gol, explosión, copa, etc.).
 
 | Parámetro | Valor |
 |---|---|
@@ -11,7 +11,7 @@ Este repositorio contiene el diseño de la comunicación **UART** entre una FPGA
 | Velocidad UART | 115200 baudios, 8 bits, sin paridad, 1 bit de parada (8N1) |
 | Ciclos por bit (`CPB`) | 27 000 000 / 115 200 ≈ 234 |
 | Pantalla | M5Stack Chain RGB, 8 × 8 LEDs WS2812E, colores RGB565 |
-| Lenguaje | Verilog (hardware) y Python (generación de tramas) |
+| Lenguajes | Verilog (hardware), Python (generación de tramas), C (compilado) |
 
 ---
 
@@ -84,15 +84,96 @@ Formato de trama, CRC, colores RGB565, coordenadas, modos y la lista completa de
 
 <img width="360" alt="Diagrama de flujo alto nivel" src="https://github.com/user-attachments/assets/7e9a2ecc-3285-4da5-a4d2-b4787eff7676" />
 
-### 3.2 Diagramas de caja negra, de flujo y de bloques
+### 3.2 Diagramas de caja negra
+
+**Transmisor (UART TX):** recibe el byte en `Data_in` y, cuando llega `Start`, lo envía bit a bit por `Tx`.
+
+```mermaid
+flowchart LR
+    subgraph EN["ENTRADAS"]
+        direction TB
+        A["CLK"]
+        B["RST"]
+        C["Start"]
+        D["Data_in"]
+    end
+
+    UART["UART TX"]
+
+    subgraph SA["SALIDAS"]
+        direction TB
+        E["Tx"]
+        F["busy"]
+        G["done"]
+    end
+
+    A --> UART
+    B --> UART
+    C --> UART
+    D --> UART
+
+    UART --> E
+    UART --> F
+    UART --> G
+
+    style UART fill:#ffffff,stroke:#ff4444,stroke-width:2px
+    style EN fill:#f0fff4,stroke:#86efac
+    style SA fill:#eff6ff,stroke:#6366ff
+```
+
+**Receptor (UART RX):** lee la línea `Rx`, reconstruye el byte y lo entrega en `Data_out`.
+
+```mermaid
+flowchart LR
+    subgraph EN["ENTRADAS"]
+        direction TB
+        A["CLK"]
+        B["RST"]
+        C["Rx"]
+    end
+
+    UART["UART RX"]
+
+    subgraph SA["SALIDAS"]
+        direction TB
+        D["Data_out"]
+        E["busy"]
+        F["done"]
+    end
+
+    A --> UART
+    B --> UART
+    C --> UART
+
+    UART --> D
+    UART --> E
+    UART --> F
+
+    style UART fill:#ffffff,stroke:#ff4444,stroke-width:2px
+    style EN fill:#f0fff4,stroke:#86efac,stroke-width:2px
+    style SA fill:#eff6ff,stroke:#6366ff,stroke-width:2px
+```
+
+| Señal | Descripción |
+|---|---|
+| `CLK` | Reloj de 27 MHz |
+| `RST` | Reinicio |
+| `Start` | Orden de enviar el byte (TX) |
+| `Data_in` / `Data_out` | Byte enviado / recibido |
+| `Tx` / `Rx` | Línea serial |
+| `busy` | En 1 mientras se envía o recibe un byte |
+| `done` | Pulso que indica que el byte terminó |
+
+### 3.3 Diagramas de flujo y de bloques (TX y RX)
 
 En [`borradores/Diagramas de flujo/readme.md`](borradores/Diagramas%20de%20flujo/readme.md) están:
 
-- Diagramas de caja negra (entradas y salidas)
-- Diagrama de flujo y de bloques del **transmisor (UART TX)**
-- Diagrama de flujo y de bloques del **receptor (UART RX)**
+| Diagrama | Transmisor (TX) | Receptor (RX) |
+|---|---|---|
+| Flujo | Sección 2: envía inicio, 8 bits de datos y parada, contando `CPB` ciclos por bit | Sección 4.1: detecta el inicio, se ubica en la mitad del bit (`CPB/2`) y muestrea cada bit |
+| Bloques | Sección 3: `CTRL`, contador de baudios, contador de bits, `data_reg` y multiplexor de salida | Sección 4.2: sincronizador, `CTRL`, contadores, registro de desplazamiento y `DATA_OUT` |
 
-### 3.3 Arquitectura de bajo nivel
+### 3.4 Arquitectura de bajo nivel
 
 El camino de los datos en la versión de caracteres es:
 
