@@ -50,6 +50,7 @@ Las pantallas se conectan para generar caracteres, por lo que el mismo cable de 
 [Ver diagramas](https://github.com/KUBIX2026/UART/tree/main/Diagramas%20)
 
 ## 4. Implementaciòn y animaciones del videojuego 
+[Ver codigos](https://github.com/KUBIX2026/UART/tree/main/codigos_m5stack_videojuego)
 
 
 ## 5. Bibliografìa
