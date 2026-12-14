@@ -1,6 +1,4 @@
-<img width="642" height="681" alt="Diagrama de caja negra  drawio" src="https://github.com/user-attachments/assets/44df3e79-67e9-40d1-b7eb-2796da7d5c69" /># Diagramas del sistema 
-
-En esta sección se presentan los diagramas que describen el diseño del módulo UART, encargado de la comunicación entre la FPGA y la pantalla M5Stack Chain RGB. A través de ellos se explica, paso a paso, cómo se envía y se recibe cada byte de información.
+En este apartado se presentan los diagramas que describen el diseño del módulo UART, encargado de la comunicación entre la FPGA y la pantalla M5Stack Chain RGB. A través de ellos se explica, paso a paso, cómo se envía y se recibe cada byte de información.
 
 La comunicación se realiza a **115200 baudios** en formato **8N1** (8 bits de datos, sin paridad y 1 bit de parada), usando el reloj de **27 MHz** de la FPGA. Con esto, cada bit dura aproximadamente **234 ciclos de reloj** (`CPB`).
 
