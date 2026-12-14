@@ -7,7 +7,7 @@ El presente repositorio contiene el diseño de la comunicaciòn **UART** entre l
 | Parámetro | Valor |
 |---|---|
 | FPGA | Gowin GW2A-LV18PG256 (GW2A-18) |
-| Reloj | 27 MHz |
+| Frecuencia | 27 MHz |
 | Velocidad UART | 115200 baudios, 8 bits, sin paridad, 1 bit de parada (8N1) |
 | Ciclos por bit (`CPB`) | 27 000 000 / 115 200 ≈ 234 |
 | Pantalla | M5Stack Chain RGB, 8 × 8 LEDs WS2812E, colores RGB565 |
