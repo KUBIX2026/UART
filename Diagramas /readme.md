@@ -30,3 +30,7 @@ Este diagrama muestra el receptor como un bloque cerrado. A partir del reloj, el
 Describe los pasos para enviar un byte. En reposo, la línea permanece en 1. Al recibir la orden de envío, el transmisor pone el bit de inicio en 0, luego envía los 8 bits de datos uno por uno y termina con el bit de parada en 1. Cada bit se mantiene durante `CPB` ciclos de reloj.
 
 ## Diagramas de bloques 
+<img width="1272" height="739" alt="Diagrama de bloques  drawio" src="https://github.com/user-attachments/assets/17fc0aeb-db55-44f7-b705-6a6c8cab850f" />
+
+Presenta la estructuta interna del transmisor. Una máquina de estados (`CTRL`) coordina todo: el contador de baudios mide la duración de cada bit, el contador de bits lleva la cuenta de los 8 datos, el registro guarda el byte y el multiplexor elige qué valor sale por `TX` (reposo, inicio o dato).
+
