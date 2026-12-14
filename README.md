@@ -19,7 +19,7 @@ El presente repositorio contiene el diseño de la comunicaciòn **UART** entre l
 
 ## Tabla de contenido
 
-1. [Fundamentos del protocolo UART](#1-fundamentos-del-protocolo-uart)
+1. [Fundamentos del protocolo UART](#1-Fundamentos-del-protocolo-uart)
 2. [Pantalla M5Stack Chain RGB](#2-pantalla-m5stack-chain-rgb)
 3. [Diseño del sistema](#3-diseño-del-sistema)
 4. [Implementación](#4-implementación)
@@ -30,7 +30,7 @@ El presente repositorio contiene el diseño de la comunicaciòn **UART** entre l
 
 ---
 
-## 1. Fundamentos del protocolo 
+## 1. Fundamentos del protocolo uart
 El protocolo UART (*Universal Asynchronous Receiver/Transmitter*) es un protocolo serial **asincrono** es decir: no comparte reloj entre emisor y receptor, asì que ambos deben acordar la misma velocidad (baudios). Cada byte viaje en una trama.
 
 ## 2. Pantallas M5STACK chain rgb 
