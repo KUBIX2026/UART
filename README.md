@@ -38,4 +38,9 @@ Matriz de 8x8 leds rgb con un microcontrolador interno (STM32G031) que recibe co
 
 
 ## 3. Diseño del sistema 
+## 4. Implementaciòn 
+## 5. Animaciones del videojuego 
+## 6. Compilaciòn y carga 
+## 7. Estructura del repositorio 
+## 8. Bibliografìa
 
