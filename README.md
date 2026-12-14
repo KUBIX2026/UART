@@ -24,11 +24,8 @@ El presente repositorio contiene el diseño de la comunicaciòn **UART** entre l
 1. [Fundamentos del protocolo UART](#1-Fundamentos-del-protocolo-uart)
 2. [Pantalla M5Stack Chain RGB](#2-pantalla-m5stack-chain-rgb)
 3. [Diseño del sistema](#3-diseño-del-sistema)
-4. [Implementación](#4-implementación)
-5. [Animaciones del videojuego](#5-animaciones-del-videojuego)
-6. [Cómo compilar y cargar](#6-cómo-compilar-y-cargar)
-7. [Estructura del repositorio](#7-estructura-del-repositorio)
-8. [Bibliografía](#8-bibliografía)
+4. [Implementación y animaciones del videojuego](#4-Implementacion-y-animaciones-del-videojuego)
+5. [Bibliografía](#5-bibliografía)
 
 ---
 
