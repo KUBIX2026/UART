@@ -42,9 +42,7 @@ Matriz de 8x8 leds rgb con un microcontrolador interno (STM32G031) que recibe co
 
 
 ## 3. Diseño del sistema 
-Aquí tienes una descripción que puedes pegar debajo del título **3. Diseño del sistema**:
 
-```markdown
 El sistema está formado por tres partes principales:
 
 - **Controlador principal:** genera la lógica del videojuego y envía los comandos a las pantallas.
@@ -54,7 +52,6 @@ El sistema está formado por tres partes principales:
 Las pantallas se conectan en cadena, por lo que el mismo cable de datos pasa de una a otra. En los diagramas se muestra el diagrama de bloques del sistema y el flujo de envío de datos.
 
 [Ver diagramas](./Diagramas%20)
-```
 
 Si tu proyecto usa algo específico (por ejemplo, una FPGA o un microcontrolador en particular), dime cuál y ajusto el texto.
 
