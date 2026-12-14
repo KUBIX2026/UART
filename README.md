@@ -42,6 +42,23 @@ Matriz de 8x8 leds rgb con un microcontrolador interno (STM32G031) que recibe co
 
 
 ## 3. Diseño del sistema 
+Aquí tienes una descripción que puedes pegar debajo del título **3. Diseño del sistema**:
+
+```markdown
+El sistema está formado por tres partes principales:
+
+- **Controlador principal:** genera la lógica del videojuego y envía los comandos a las pantallas.
+- **Módulo de comunicación UART:** convierte cada byte en una trama serial (bit de inicio, 8 bits de datos y bit de parada) y la transmite a la velocidad acordada (baudios).
+- **Pantallas M5STACK Chain RGB:** reciben los comandos, identifican a qué pantalla van dirigidos por su número *index* y encienden los LEDs de la matriz 8x8.
+
+Las pantallas se conectan en cadena, por lo que el mismo cable de datos pasa de una a otra. En los diagramas se muestra el diagrama de bloques del sistema y el flujo de envío de datos.
+
+[Ver diagramas](./Diagramas%20)
+```
+
+Si tu proyecto usa algo específico (por ejemplo, una FPGA o un microcontrolador en particular), dime cuál y ajusto el texto.
+
+**Un detalle:** en la sección 1 aparece el texto "comunicacion uart" suelto. Eso suele pasar cuando una imagen no carga. Revisa que la ruta de la imagen esté bien escrita.
 
 [Ver diagramas](https://github.com/KUBIX2026/UART/tree/main/Diagramas%20)
 ## 4. Implementaciòn 
