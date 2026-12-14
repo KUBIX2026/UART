@@ -49,12 +49,10 @@ El sistema está formado por tres partes principales:
 - **Módulo de comunicación UART:** convierte cada byte en una trama serial (bit de inicio, 8 bits de datos y bit de parada) y la transmite a la velocidad acordada (baudios).
 - **Pantallas M5STACK Chain RGB:** reciben los comandos, identifican a qué pantalla van dirigidos por su número *index* y encienden los LEDs de la matriz 8x8.
 
-Las pantallas se conectan para generar caracteres, por lo que el mismo cable de datos pasa de una a otra. En los diagramas se muestra el diagrama de bloques del sistema y el flujo de envío de datos.
-
-[Ver diagramas](./Diagramas%20)
-
+Las pantallas se conectan para generar caracteres, por lo que el mismo cable de datos pasa de una a otra. En los diagramas se muestra el diagrama de bloques del sistema y el flujo de envío de datos
 
 [Ver diagramas](https://github.com/KUBIX2026/UART/tree/main/Diagramas%20)
+
 ## 4. Implementaciòn 
 ## 5. Animaciones del videojuego 
 ## 6. Compilaciòn y carga 
