@@ -52,9 +52,9 @@ Las pantallas se conectan para generar caracteres, por lo que el mismo cable de 
 
 [Ver diagramas](https://github.com/KUBIX2026/UART/tree/main/Diagramas%20)
 
-## 4. Implementaciòn 
-## 5. Animaciones del videojuego 
-## 6. Compilaciòn y carga 
-## 7. Estructura del repositorio 
-## 8. Bibliografìa
+## 4. Implementaciòn y animaciones del videojuego 
+
+
+## 5. Bibliografìa
+[Ver bibliografia](https://github.com/KUBIX2026/UART/tree/main/docs/Bibliografia)
 
