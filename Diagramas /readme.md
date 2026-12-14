@@ -23,3 +23,7 @@ Este diagrama muestra el transmisor como un bloque cerrado. Recibe el reloj (`CL
 
 ### Caja negra – Receptor (UART RX)
 Este diagrama muestra el receptor como un bloque cerrado. A partir del reloj, el reinicio y la línea serial (`Rx`), entrega el byte recibido (`Data_out`), la señal `busy` mientras recibe y `done` cuando el byte llegó completo.
+
+## Digramas de flujo 
+<img width="529" height="1522" alt="Diagrama de flujo drawio" src="https://github.com/user-attachments/assets/bca522ee-9fab-4054-8c22-d16ea3508d90" />
+Describe los pasos para enviar un byte. En reposo, la línea permanece en 1. Al recibir la orden de envío, el transmisor pone el bit de inicio en 0, luego envía los 8 bits de datos uno por uno y termina con el bit de parada en 1. Cada bit se mantiene durante `CPB` ciclos de reloj.
