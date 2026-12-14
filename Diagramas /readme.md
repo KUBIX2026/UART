@@ -34,3 +34,9 @@ Describe los pasos para enviar un byte. En reposo, la línea permanece en 1. Al 
 
 Presenta la estructuta interna del transmisor. Una máquina de estados (`CTRL`) coordina todo: el contador de baudios mide la duración de cada bit, el contador de bits lleva la cuenta de los 8 datos, el registro guarda el byte y el multiplexor elige qué valor sale por `TX` (reposo, inicio o dato).
 
+## Diagrama de estados 
+<img width="532" height="1142" alt="Diagrama de estados drawio" src="https://github.com/user-attachments/assets/0b130798-4cb7-46c3-809d-3014a1c403d2" />
+
+## Datapath 
+<img width="1100" height="486" alt="Datapath drawio" src="https://github.com/user-attachments/assets/b5bf465e-96a9-4d6c-b201-a4a1e63180e7" />
+
