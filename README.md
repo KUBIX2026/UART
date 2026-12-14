@@ -42,6 +42,8 @@ Matriz de 8x8 leds rgb con un microcontrolador interno (STM32G031) que recibe co
 
 
 ## 3. Diseño del sistema 
+
+[Ver diagramas](https://github.com/KUBIX2026/UART/tree/main/Diagramas%20)
 ## 4. Implementaciòn 
 ## 5. Animaciones del videojuego 
 ## 6. Compilaciòn y carga 
