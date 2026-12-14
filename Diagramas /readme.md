@@ -1,3 +1,4 @@
+<img width="762" height="312" alt="caja negra sistema  drawio" src="https://github.com/user-attachments/assets/bcfa8925-9eaa-4212-995d-72fe691c4617" />
 # Diagramas del sistema 
 En esta sección se presentan los diagramas que describen el diseño del módulo UART, encargado de la comunicación entre la FPGA y la pantalla M5Stack Chain RGB. A través de ellos se explica, paso a paso, cómo se envía y se recibe cada byte de información.
 
@@ -11,6 +12,9 @@ Los diagramas se organizan de lo general a lo particular:
 
 ## Diagrama caja negra
 <img width="642" height="681" alt="Diagrama de caja negra  drawio" src="https://github.com/user-attachments/assets/60cc3286-09a8-4dab-adef-174f2ac1ea9d" />
+
+<img width="762" height="312" alt="caja negra sistema  drawio" src="https://github.com/user-attachments/assets/18bb89c2-615c-418c-b1ef-d84be86913f7" />
+
 
 
 
